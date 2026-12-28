@@ -29,13 +29,15 @@ Brackets are 95% ranges across people.
 
 Dataset: [ds007554](https://openneuro.org/datasets/ds007554) (CC0), 169 recordings from two of its seven tasks.
 
-1. **Five "people" have no brain signal.** Every sub-009 to sub-013 file we downloaded holds a square wave of about 2 Hz on all electrodes, probably an amplifier test signal. The paper says EEG for sub-010 to sub-014 was unusable and *not provided*. So the files are there, and the numbering looks shifted by one. Worth reporting to the authors.
-2. **Nearly every file crashes to its minimum in the last second.** We cut it off before filtering.
+1. **Five "people" have no brain signal.** Every sub-009 to sub-013 file I downloaded holds a square wave of about 2 Hz on all electrodes, probably an amplifier test signal. The paper says EEG for sub-010 to sub-014 was unusable and *not provided*. So the files are there, and the numbering looks shifted by one. Worth reporting to the authors.
+2. **Nearly every file crashes to its minimum in the last second.** I cut it off before filtering.
 3. **Dates inside the files are export dates,** not recording dates.
 
 That leaves 25 people. Of those, sub-008 has only one session, so 24 are scored across sessions.
 
 ## Run it
+
+You need [uv](https://docs.astral.sh/uv/). The first run also downloads the model.
 
 ```bash
 uv run python 00_smoke_test.py
@@ -43,11 +45,10 @@ uv run python 00_smoke_test.py
 
 Then `01_download.py` (0.6 GB), `02_look.py`, `03_features.py` (about 2 minutes), `04_match.py`, `05_try_to_break_it.py` and `06_plot.py`, in the same way.
 
-## Check your understanding
+## Credits and licences
 
-Try answering these before looking anything up.
+- **My code:** [MIT](LICENSE).
+- **Data:** [ds007554](https://openneuro.org/datasets/ds007554) by Zaineb Ajra and colleagues, CC0.
+- **Model:** [Universal Brain](https://github.com/facebookresearch/universal-brain) by Meta. The code is MIT, but the weights are for **non-commercial use only** (CC BY-NC 4.0).
 
-1. Why is the 95% for "same recording" the *least* interesting number here?
-2. Why scramble the model instead of just comparing it with guessing?
-3. In `04_match.py`, `mean` and `spread` come only from the stored session. What would go wrong if they included the test session?
-4. What experiment would separate "same brain" from "same cap placement"?
+For research only.
